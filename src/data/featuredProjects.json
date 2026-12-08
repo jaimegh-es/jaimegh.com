@@ -13,7 +13,7 @@
     "title": "Resymbian",
     "description": "Haciendo Symbian usable en 2026.",
     "descriptionEn": "Making Symbian usable in 2026.",
-    "image": "https://resymbian.github.io",
+    "image": "https://hosted.inled.es/cdn/resymbian-logo-cuadrado-fondo.png",
     "technologies": ["Android", "APK", "APIs", "Astro", "Capacitor", "Java"],
     "type": "Open Source",
     "demoUrl": "https://resymbian.github.io",
