@@ -9,6 +9,16 @@
     "demoUrl": "https://os.inled.es",
     "githubUrl": "https://github.com/Inled-Pulsar_OS"
   },
+    {
+    "title": "Resymbian",
+    "description": "Haciendo Symbian usable en 2026.",
+    "descriptionEn": "Making Symbian usable in 2026.",
+    "image": "https://resymbian.github.io",
+    "technologies": ["Android", "APK", "APIs", "Astro", "Capacitor", "Java"],
+    "type": "Open Source",
+    "demoUrl": "https://resymbian.github.io",
+    "githubUrl": "https://github.com/resymbian"
+  },
   {
     "title": "Seafari",
     "description": "Safari pero para Linux y sobre Firefox sin recompilar con parcheo de omni.ja desde Gh actions. Innovación a tope.",
