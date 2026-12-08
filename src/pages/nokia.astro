@@ -1,0 +1,113 @@
+---
+import featuredData from '../data/featuredProjects.json';
+import { getBlogPosts, createSlug } from '../lib/rss';
+
+const posts = (await getBlogPosts()).slice(0, 6);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JaimeGH - Jaime Gonzalez Herraiz</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 4px;
+        background: #e8e8e8;
+        color: #111111;
+        font-family: Verdana, Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        line-height: 1.4;
+        word-wrap: break-word;
+      }
+      a { color: #003399; }
+      a:visited { color: #551a8b; }
+      .page {
+        max-width: 780px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #888888;
+        padding: 8px 10px;
+      }
+      .hdr {
+        border-bottom: 2px solid #003399;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      .title { font-size: 16px; font-weight: bold; color: #003399; text-decoration: none; }
+      .sub { font-size: 11px; color: #444444; }
+      h2 { font-size: 14px; border-bottom: 1px solid #cccccc; padding-bottom: 2px; margin: 12px 0 6px 0; }
+      fieldset { border: 1px solid #999999; background: #f9f9f9; padding: 6px 8px; margin: 0 0 10px 0; }
+      legend { font-weight: bold; color: #003399; padding: 0 4px; }
+      .card { border: 1px solid #cccccc; background: #fafafa; padding: 6px 8px; margin-bottom: 6px; }
+      .muted { color: #555555; font-size: 11px; }
+      ul { margin: 0 0 8px 0; padding-left: 18px; }
+      li { margin: 3px 0; }
+      .ftr { border-top: 1px solid #cccccc; margin-top: 12px; padding-top: 6px; font-size: 11px; color: #555555; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="hdr">
+        <a class="title" href="/nokia/">JaimeGH</a>
+        <div class="sub">Jaime Gonzalez Herraiz - Desarrollador, usuario, friki y fundador</div>
+        <div class="muted" style="margin-top:4px;">
+          <a href="#sobre-mi">Sobre mi</a> |
+          <a href="#proyectos">Proyectos</a> |
+          <a href="#blog">Blog</a> |
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+
+      <fieldset id="sobre-mi">
+        <legend>Sobre mi</legend>
+        <p style="margin:0;">
+          Hola, soy JaimeGH, desarrollador fullstack y Linux. Fundador de
+          <a href="https://inled.es">Inled Group</a> y creador de Codexbar for GNOME,
+          Seafari, Pulsar OS y <a href="https://resymbian.github.io">Resymbian</a>.
+        </p>
+      </fieldset>
+
+      <h2 id="proyectos">Proyectos destacados</h2>
+      {featuredData.map((p: any) => (
+        <div class="card">
+          <strong>{p.title}</strong> <span class="muted">({p.type})</span><br />
+          {p.description}<br />
+          <span class="muted">
+            {p.demoUrl && <a href={p.demoUrl}>Demo</a>}
+            {p.demoUrl && p.githubUrl && ' | '}
+            {p.githubUrl && <a href={p.githubUrl}>Codigo</a>}
+          </span>
+        </div>
+      ))}
+
+      <h2 id="blog">Blog</h2>
+      {posts.length > 0 ? (
+        <ul>
+          {posts.map((post: any) => (
+            <li>
+              <a href={`/blog/${createSlug(post.title)}`}>{post.title}</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted">Sin articulos recientes.</p>
+      )}
+
+      <h2 id="contacto">Redes y contacto</h2>
+      <ul>
+        <li><a href="https://github.com/jaimegh-es">GitHub (@jaimegh-es)</a></li>
+        <li><a href="https://es.linkedin.com/in/jaimegonzalezherraiz">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@jaimegh-es">YouTube</a></li>
+        <li><a href="https://link.inled.es/telegram">Telegram</a> | <a href="https://link.inled.es/discord">Discord</a></li>
+        <li><a href="https://resymbian.github.io">Resymbian (Symbian &amp; J2ME)</a></li>
+      </ul>
+
+      <div class="ftr">
+        JaimeGH · Edicion ligera para Nokia / Symbian (sin JavaScript).
+      </div>
+    </div>
+  </body>
+</html>
